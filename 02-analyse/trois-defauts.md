@@ -135,11 +135,11 @@ Quand le calcul tombe exactement à mi-chemin, on arrondit vers le haut. »
 
 | Entrée (montant HT) | Attendu | Obtenu | Verdict |
 |---:|---:|---:|---|
-| 100 | 19 |  |  |
-| 200 | 39 |  |  |
-| 600 | 116 |  |  |
-| 1 000 | 193 |  |  |
-| 5 000 | 963 |  |  |
+| 100 | 19 | 19 | Conforme |
+| 200 | 39 | 38 | Écart |
+| 600 | 116 | 116 | Conforme |
+| 1 000 | 193 | 192 | Écart |
+| 5 000 | 963 | 962 | Écart |
 
 #### `total_facture`
 
@@ -148,9 +148,9 @@ lignes. Une facture sans ligne a un total de 0. »
 
 | Entrée (lignes) | Attendu | Obtenu | Verdict |
 |---|---:|---:|---|
-| `[]` | 0 |  |  |
-| `[(2, 5000)]` | 10 000 |  |  |
-| `[(2, 5000), (1, 3000)]` | 13 000 |  |  |
+| `[]` | 0 | `None` | Écart |
+| `[(2, 5000)]` | 10 000 | 10 000 | Conforme |
+| `[(2, 5000), (1, 3000)]` | 13 000 | 10 000 | Écart |
 
 #### `niveau_relance`
 
@@ -161,22 +161,30 @@ niveau 1. »
 | Jours de retard | 0 | 6 | 7 | 14 | 15 | 29 | 30 | 45 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Attendu | 0 | 0 | 0 | 1 | 1 | 2 | 2 | 3 |
-| Obtenu |  |  |  |  |  |  |  |  |
-| Verdict |  |  |  |  |  |  |  |  |
+| Obtenu | 0 | 0 | 1 | 1 | 2 | 2 | 3 | 3 |
+| Verdict | Conforme | Conforme | Écart | Conforme | Écart | Conforme | Écart | Conforme |
 
 ### Résultats et chaînes d'analyse TP4
 
 | Fonction | Résultats observés et verdicts | Défaut et origine |
 |---|---|---|
-| `calculer_tva` | À compléter après exécution des cas TP4. | Voir chaîne TP3; confirmer le défaut sur les entrées ciblées. |
-| `total_facture` | À compléter après exécution des cas TP4. | Voir chaîne TP3; confirmer le défaut sur les entrées ciblées. |
-| `niveau_relance` | À compléter après exécution des cas TP4. | Voir chaîne TP3; confirmer le défaut sur les entrées ciblées. |
+| `calculer_tva` | 200, 1 000 et 5 000 sont en écart; 100 et 600 sont conformes. | `round` à la ligne 14 arrondit les moitiés au pair; origine : codage. |
+| `total_facture` | La liste vide renvoie `None`; deux lignes renvoient 10 000 au lieu de 13 000; une ligne est conforme. | Le retour ligne 27 est dans la boucle; origine : codage. |
+| `niveau_relance` | Écarts à 7, 15 et 30 jours; 0, 6, 14, 29 et 45 sont conformes. | Les lignes 37, 39 et 41 incluent les seuils avec `>=`; origine : codage. |
 
 ### Pourquoi — recherche de cause racine
 
-À compléter après les exécutions TP4. Pour chaque anomalie, distinguer la règle,
-l'implémentation et la couverture des cas limites.
+| Fonction | Pourquoi 1 | Pourquoi 2 | Cause racine / pourquoi 3 |
+|---|---|---|---|
+| `calculer_tva` | Les cas à mi-chemin ne suivent pas l'arrondi demandé. | L'appel à `round` choisit l'entier pair lors d'une égalité. | Le code suppose que l'arrondi intégré équivaut à l'arrondi « moitié vers le haut »; les cas de test sur les valeurs à .5 ne couvrent pas les deux résultats possibles. |
+| `total_facture` | Le calcul s'arrête après la première ligne et ne renvoie rien pour la liste vide. | `return total` est dans le corps de la boucle, donc s'exécute au premier passage. | Le retour a été placé au mauvais niveau d'indentation; un test à une ligne ne peut pas révéler l'arrêt prématuré, d'où l'importance d'un cas à plusieurs lignes et de la liste vide. |
+| `niveau_relance` | Le niveau augmente le jour même du seuil. | Le code utilise `>=` alors que « au-delà » signifie strictement supérieur. | La limite a été incluse à tort; les jours 7, 15 et 30, dont l'exemple client à 15, doivent être testés explicitement. |
 
 ### Pourquoi les premiers tests faciles ne suffisaient pas
 
-À compléter pour chacune des trois fonctions après les exécutions TP4.
+- `calculer_tva` : des montants faciles dont la TVA n'est pas à mi-chemin ne révèlent
+  pas la différence entre les deux règles d'arrondi.
+- `total_facture` : une facture à une seule ligne valide le premier tour de boucle,
+  mais ne vérifie ni l'accumulation ni l'absence de retour sur une liste vide.
+- `niveau_relance` : des durées éloignées des seuils passent; seules les valeurs
+  exactement égales à 7, 15 et 30 jours exposent l'inclusion incorrecte.
