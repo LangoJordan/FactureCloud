@@ -56,6 +56,12 @@ def test_tva_refuse_un_montant_non_numerique():
     assert response.get_json() == {"erreur": "MONTANT_INVALIDE"}
 
 
+def test_tva_refuse_un_montant_non_entier():
+    response = calcul.app.test_client().get("/tva?montant=1000.5")
+    assert response.status_code == 400
+    assert response.get_json() == {"erreur": "MONTANT_INVALIDE"}
+
+
 def test_notification_est_simulee():
     response = notifications.app.test_client().post(
         "/notifications",

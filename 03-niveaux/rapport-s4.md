@@ -46,10 +46,12 @@ Exécution : `python -m pytest -v 03-niveaux\test_facturation.py`.
 | `test_tva_11700` | Réussi |
 
 Résultat composant : 6 tests réussis.
+Suite complète du dépôt : 15 tests réussis et 1 test d'intégration en écart. Cet unique
+échec reproduit le défaut fourni et n'est pas corrigé dans la source pédagogique.
 
 ## Résultats des tests d'intégration
 
-Résultat integration : 1 test réussi et 1 test en écart.
+Résultat intégration : 1 test réussi et 1 test en écart.
 
 | Test | Verdict | Écart obtenu / attendu |
 |---|---|---|

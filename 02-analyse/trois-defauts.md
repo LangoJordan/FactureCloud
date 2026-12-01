@@ -68,8 +68,8 @@ Attendu tiré des seuils « au-delà de 7, 15 et 30 jours » et de l'exemple cli
 
 ## Chaînes d'analyse
 
-À compléter après les exécutions, en séparant le résultat visible par l'utilisateur
-(défaillance), la ligne fautive (défaut) et la cause humaine probable (erreur).
+L'analyse ci-dessous sépare le résultat visible par l'utilisateur (défaillance), la
+ligne fautive (défaut) et la cause humaine probable (erreur).
 
 ### Fonction 1
 

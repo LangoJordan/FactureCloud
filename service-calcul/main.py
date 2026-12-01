@@ -18,7 +18,11 @@ def calculer_tva():
     except InvalidOperation:
         return jsonify({"erreur": "MONTANT_INVALIDE"}), 400
 
-    if not montant_ht.is_finite() or montant_ht < 0:
+    if (
+        not montant_ht.is_finite()
+        or montant_ht < 0
+        or montant_ht != montant_ht.to_integral_value()
+    ):
         return jsonify({"erreur": "MONTANT_INVALIDE"}), 400
 
     tva = int((montant_ht * Decimal("0.1925")).quantize(

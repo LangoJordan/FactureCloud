@@ -21,7 +21,7 @@ les deux ports.
 `GET http://localhost:8081/tva?montant=1000` répond `200`,
 `Content-Type: application/json`, corps `{"montant_ht":1000,"tva":193}`.
 Le port est `8081`, le paramètre est `montant`, et 1000 × 19,25 % = 192,5,
-arrondi au franc supérieur à 193.
+arrondi au plus proche avec 0,5 vers le haut, soit 193.
 
 ## Ce que je constate
 

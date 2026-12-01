@@ -6,7 +6,8 @@ Projet pédagogique de tests et validation des logiciels (TVL501).
 
 - `api-factures` : API d'entrée, état de santé et consultation des factures.
 - `service-calcul` : calcul de TVA sur le port 8081.
-- `service-notifications` : simulation locale d'envoi de notification sur le port 8082.
+- `service-notifications` : simulation locale d'envoi de notification sur le port 8082
+  (port de démonstration choisi pour le service).
 - `02-analyse` : source fournie et analyse des défauts de S3.
 - `03-niveaux` : source fournie et tests composants/intégration de S4.
 
@@ -19,32 +20,28 @@ elle écoute aussi sur 8080 car le TP2 utilise ce port dans ses exemples d'appel
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 Le dossier `.venv` est local et ignoré par Git.
 
 ## Lancement
 
-Ouvrir un terminal par service, activer l'environnement puis lancer :
+Ouvrir un terminal par service puis lancer le Python de l'environnement du dépôt :
 
 ```powershell
 cd api-factures
-..\.venv\Scripts\Activate.ps1
-python main.py
+..\.venv\Scripts\python.exe main.py
 ```
 
 ```powershell
 cd service-calcul
-..\.venv\Scripts\Activate.ps1
-python main.py
+..\.venv\Scripts\python.exe main.py
 ```
 
 ```powershell
 cd service-notifications
-..\.venv\Scripts\Activate.ps1
-python main.py
+..\.venv\Scripts\python.exe main.py
 ```
 
 Exemples :
@@ -59,10 +56,10 @@ envoyé.
 
 ## Vérification
 
-Depuis la racine, avec l'environnement activé :
+Depuis la racine :
 
 ```powershell
-python -m pytest -v
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
 Les fichiers `02-analyse/fonctions_s3.py` et `03-niveaux/facturation.py` sont les
