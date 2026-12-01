@@ -1,7 +1,12 @@
 # TP5 — Du composant à la facture
 
 Date : 2026-12-01  
-Binôme : Nepturne de manga lango jordan et Audrey
+Membres du binôme :
+
+| Membre |
+|---|
+| Nepturne de manga lango jordan |
+| TADJO NDE Jeremie |
 
 `facturation.py` est la source fournie pour l'exercice et reste inchangée. Les valeurs
 attendues ci-dessous sont calculées à partir des règles de gestion, avant l'exécution

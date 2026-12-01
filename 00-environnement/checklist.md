@@ -1,6 +1,12 @@
 # Checklist de réalisation
 
-Binôme : Nepturne de manga lango jordan et Audrey  
+Membres du binôme :
+
+| Membre |
+|---|
+| Nepturne de manga lango jordan |
+| TADJO NDE Jeremie |
+
 Date : 2026-12-01
 
 ## S1-S2 - Environnement et services

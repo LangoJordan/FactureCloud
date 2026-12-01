@@ -8,7 +8,12 @@
 
 **Enseignant :** NGAI NYEMB Alain Fils
 
-**Binôme :** Nepturne de manga lango jordan et Audrey
+**Membres du binôme :**
+
+| Membre |
+|---|
+| Nepturne de manga lango jordan |
+| TADJO NDE Jeremie |
 
 Ce dépôt accompagne les travaux pratiques du cours. Il sert à la fois de guide pour
 rejouer les tests depuis un terminal Windows et de compte rendu des résultats mesurés.

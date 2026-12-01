@@ -1,7 +1,12 @@
 # TP2 — Appels API de base
 
 Date : 2026-12-01  
-Binôme : Nepturne de manga lango jordan et Audrey
+Membres du binôme :
+
+| Membre |
+|---|
+| Nepturne de manga lango jordan |
+| TADJO NDE Jeremie |
 
 Les attentes ci-dessous ont été écrites avant l'envoi des requêtes. Le TP2 indique le
 port 8090 au démarrage de l'API (étape 1), mais utilise 8080 dans ses exemples d'appels
