@@ -20,24 +20,28 @@ conservée sans modification.
 
 | Montant HT | Calcul à la main (`montant × 0,1925`) | Attendu | Obtenu | Verdict |
 |---:|---:|---:|---:|---|
-| 100 | 19,25 | 19 |  |  |
-| 150 | 28,875 | 29 |  |  |
-| 200 | 38,5 | 39 |  |  |
-| 600 | 115,5 | 116 |  |  |
-| 1 000 | 192,5 | 193 |  |  |
-| 3 000 | 577,5 | 578 |  |  |
-| 5 000 | 962,5 | 963 |  |  |
+| 100 | 19,25 | 19 | 19 | Conforme |
+| 150 | 28,875 | 29 | 29 | Conforme |
+| 200 | 38,5 | 39 | 38 | Écart |
+| 600 | 115,5 | 116 | 116 | Conforme |
+| 1 000 | 192,5 | 193 | 192 | Écart |
+| 3 000 | 577,5 | 578 | 578 | Conforme |
+| 5 000 | 962,5 | 963 | 962 | Écart |
 
 ### Expérience sur `round`
 
 | Valeur | Résultat observé |
 |---:|---:|
-| `round(0.5)` | À relever après exécution |
-| `round(1.5)` | À relever après exécution |
-| `round(2.5)` | À relever après exécution |
-| `round(3.5)` | À relever après exécution |
-| `round(38.5)` | À relever après exécution |
-| `round(115.5)` | À relever après exécution |
+| `round(0.5)` | 0 |
+| `round(1.5)` | 2 |
+| `round(2.5)` | 2 |
+| `round(3.5)` | 4 |
+| `round(38.5)` | 38 |
+| `round(115.5)` | 116 |
+
+`round` suit l'arrondi au pair : à mi-chemin, Python choisit l'entier pair le plus
+proche. Cela explique les écarts pour 200, 1 000 et 5 000, mais pas pour 600 et 3 000,
+dont l'entier arrondi au pair est aussi celui attendu.
 
 ## Fonction 2 — `total_facture`
 
@@ -46,10 +50,10 @@ toutes les lignes; une liste vide vaut 0.
 
 | Cas | Lignes | Attendu | Obtenu | Verdict |
 |---|---|---:|---:|---|
-| a | aucune ligne | 0 |  |  |
-| b | une ligne : (2, 5 000) | 10 000 |  |  |
-| c | deux lignes : (2, 5 000) et (1, 3 000) | 13 000 |  |  |
-| d | trois lignes : (1, 100), (1, 200) et (1, 300) | 600 |  |  |
+| a | aucune ligne | 0 | `None` | Écart |
+| b | une ligne : (2, 5 000) | 10 000 | 10 000 | Conforme |
+| c | deux lignes : (2, 5 000) et (1, 3 000) | 13 000 | 10 000 | Écart |
+| d | trois lignes : (1, 100), (1, 200) et (1, 300) | 600 | 100 | Écart |
 
 ## Fonction 3 — `niveau_relance`
 
@@ -59,8 +63,8 @@ Attendu tiré des seuils « au-delà de 7, 15 et 30 jours » et de l'exemple cli
 | Jours de retard | 0 | 6 | 7 | 8 | 14 | 15 | 16 | 29 | 30 | 31 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Attendu | 0 | 0 | 0 | 1 | 1 | 1 | 2 | 2 | 2 | 3 |
-| Obtenu |  |  |  |  |  |  |  |  |  |  |
-| Verdict |  |  |  |  |  |  |  |  |  |  |
+| Obtenu | 0 | 0 | 1 | 1 | 1 | 2 | 2 | 2 | 3 | 3 |
+| Verdict | Conforme | Conforme | Écart | Conforme | Conforme | Écart | Conforme | Conforme | Écart | Conforme |
 
 ## Chaînes d'analyse
 
@@ -71,43 +75,46 @@ Attendu tiré des seuils « au-delà de 7, 15 et 30 jours » et de l'exemple cli
 
 | Maillon | Analyse |
 |---|---|
-| Défaillance observée | À compléter après exécution. |
-| Attendu et source | Voir tableau ci-dessus; règle de la docstring de `calculer_tva`. |
-| Défaut | À compléter après lecture du code. |
-| Erreur probable | À compléter. |
-| Origine | À compléter : exigences, conception, codage, test et données, environnement et configuration, ou documentation. |
-| Correction suggérée | À compléter. |
+| Défaillance observée | La TVA est inférieure d'un franc à l'attendu pour 200, 1 000 et 5 000 FCFA HT. |
+| Attendu et source | 39, 193 et 963 FCFA; règle de la docstring : une demi-unité s'arrondit vers le haut. |
+| Défaut | `fonctions_s3.py`, ligne 14 : `return round(tva)` utilise l'arrondi au pair de Python. |
+| Erreur probable | La personne a supposé que `round` appliquait toujours l'arrondi scolaire au supérieur en cas de demi-unité. |
+| Origine | Codage. |
+| Correction suggérée | Appliquer explicitement un arrondi décimal « moitié vers le haut » et conserver des tests pour 38,5, 192,5 et 962,5. |
 
 ### Fonction 2
 
 | Maillon | Analyse |
 |---|---|
-| Défaillance observée | À compléter après exécution. |
-| Attendu et source | Voir tableau ci-dessus; règle de la docstring de `total_facture`. |
-| Défaut | À compléter après lecture du code. |
-| Erreur probable | À compléter. |
-| Origine | À compléter parmi les six catégories. |
-| Correction suggérée | À compléter. |
+| Défaillance observée | Une facture vide donne `None`; une facture de plusieurs lignes ne comptabilise que la première. |
+| Attendu et source | 0, 13 000 et 600 pour les cas a, c et d; la docstring demande la somme de toutes les lignes et 0 pour une liste vide. |
+| Défaut | `fonctions_s3.py`, ligne 27 : `return total` est dans la boucle `for`, et il n'existe pas de retour après la boucle. |
+| Erreur probable | La personne a indenté le retour comme s'il devait être exécuté après le calcul de chaque ligne, plutôt qu'après toutes les lignes. |
+| Origine | Codage. |
+| Correction suggérée | Déplacer `return total` après la boucle; la valeur initiale à 0 couvrira aussi la liste vide. |
 
 ### Fonction 3
 
 | Maillon | Analyse |
 |---|---|
-| Défaillance observée | À compléter après exécution. |
-| Attendu et source | Voir tableau ci-dessus; règle et exemple du client dans la docstring de `niveau_relance`. |
-| Défaut | À compléter après lecture du code. |
-| Erreur probable | À compléter. |
-| Origine | À compléter parmi les six catégories. |
-| Correction suggérée | À compléter. |
+| Défaillance observée | Les niveaux sont trop élevés exactement à 7, 15 et 30 jours; les autres valeurs testées sont conformes. |
+| Attendu et source | À 7, 15 et 30 jours : niveaux 0, 1 et 2; règles « au-delà de » et exemple explicite du client à 15 jours dans la docstring. |
+| Défaut | `fonctions_s3.py`, lignes 37, 39 et 41 : les seuils utilisent `>=` au lieu de `>`. |
+| Erreur probable | La personne a inclus le jour du seuil alors que la règle client ne commence le niveau qu'après ce jour. |
+| Origine | Codage. |
+| Correction suggérée | Utiliser des comparaisons strictes `>` et conserver les cas de test sur chaque jour seuil. |
 
 ## Synthèse et réponse à la direction
 
 | Fonction | Origine | Cas en écart | Gravité pour le client |
 |---|---|---|---|
-| `calculer_tva` | À compléter. | À compléter. | À compléter. |
-| `total_facture` | À compléter. | À compléter. | À compléter. |
-| `niveau_relance` | À compléter. | À compléter. | À compléter. |
+| `calculer_tva` | Codage | Certains montants dont la TVA finit exactement par 0,5. | Moyenne : l'écart vaut un franc et dépend du montant, mais touche directement la somme facturée. |
+| `total_facture` | Codage | Toute facture de plusieurs lignes et la facture vide; le cas à une ligne passe. | Forte : des lignes sont omises du montant total ou une facture vide n'a pas de total. |
+| `niveau_relance` | Codage | Quelques valeurs exactement aux seuils 7, 15 et 30 jours. | Moyenne : les relances peuvent être déclenchées un jour trop tôt. |
 
 ### Réponse sur le ticket TVA
 
-À compléter après l'analyse.
+Le calcul applique bien 19,25 %, mais l'arrondi ne suit pas la règle convenue lorsqu'il
+tombe exactement entre deux francs. Dans nos essais, l'écart apparaît pour 200, 1 000
+et 5 000 FCFA HT; les autres montants testés sont conformes. Nous proposons de corriger
+l'arrondi et d'ajouter des contrôles sur ces montants limites avant la prochaine facture.
