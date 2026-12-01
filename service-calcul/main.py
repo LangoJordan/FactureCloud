@@ -1,6 +1,8 @@
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation
 
 from flask import Flask, jsonify, request
+
+from service_calcul.calcul import calculer_tva as calculer_tva_composant
 
 app = Flask(__name__)
 
@@ -25,9 +27,7 @@ def calculer_tva():
     ):
         return jsonify({"erreur": "MONTANT_INVALIDE"}), 400
 
-    tva = int((montant_ht * Decimal("0.1925")).quantize(
-        Decimal("1"), rounding=ROUND_HALF_UP
-    ))
+    tva = calculer_tva_composant(montant_ht)
     return jsonify({"montant_ht": int(montant_ht), "tva": tva})
 
 

@@ -5,7 +5,8 @@ Projet pédagogique de tests et validation des logiciels (TVL501).
 ## Architecture
 
 - `api-factures` : API d'entrée, état de santé et consultation des factures.
-- `service-calcul` : calcul de TVA sur le port 8081.
+- `service-calcul` : API sur le port 8081; logique métier dans
+  `service-calcul/service_calcul/calcul.py`.
 - `service-notifications` : simulation locale d'envoi de notification sur le port 8082
   (port de démonstration choisi pour le service).
 - `02-analyse` : source fournie et analyse des défauts de S3.

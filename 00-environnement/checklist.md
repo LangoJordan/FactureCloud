@@ -6,6 +6,7 @@ Date : 2026-12-01
 ## S1-S2 - Environnement et services
 
 - [x] Structure des trois services respectée.
+- [x] Logique de calcul séparée dans `service-calcul/service_calcul/calcul.py`.
 - [x] API FactureCloud sur le port S1 `8090`, avec compatibilité TP2 sur `8080`.
 - [x] Service de calcul de TVA sur le port `8081`.
 - [x] Service de notifications local simulé sur le port `8082`.

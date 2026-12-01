@@ -1,8 +1,10 @@
 import importlib.util
 from pathlib import Path
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "service-calcul"))
 
 
 def load_service(name, relative_path):
@@ -16,7 +18,10 @@ def load_service(name, relative_path):
 
 
 api = load_service("api_factures", "api-factures/main.py")
-calcul = load_service("service_calcul", "service-calcul/main.py")
+calcul = load_service("service_calcul_main", "service-calcul/main.py")
+calcul_composant = load_service(
+    "service_calcul_composant", "service-calcul/service_calcul/calcul.py"
+)
 notifications = load_service(
     "service_notifications", "service-notifications/main.py"
 )
@@ -48,6 +53,11 @@ def test_tva_arrondie_au_franc_superieur():
     response = calcul.app.test_client().get("/tva?montant=1000")
     assert response.status_code == 200
     assert response.get_json() == {"montant_ht": 1000, "tva": 193}
+
+
+def test_tva_composant_arrondit_les_moitiees_vers_le_haut():
+    assert calcul_composant.calculer_tva(200) == 39
+    assert calcul_composant.calculer_tva(1000) == 193
 
 
 def test_tva_refuse_un_montant_non_numerique():
