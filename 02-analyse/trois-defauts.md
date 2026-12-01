@@ -118,3 +118,65 @@ Le calcul applique bien 19,25 %, mais l'arrondi ne suit pas la règle convenue l
 tombe exactement entre deux francs. Dans nos essais, l'écart apparaît pour 200, 1 000
 et 5 000 FCFA HT; les autres montants testés sont conformes. Nous proposons de corriger
 l'arrondi et d'ajouter des contrôles sur ces montants limites avant la prochaine facture.
+
+---
+
+## TP4 — Attendus et approfondissement
+
+Les tableaux suivants reprennent les règles des docstrings. Les attendus ont été
+enregistrés dans Git avant les nouvelles exécutions TP4.
+
+### Cas attendus
+
+#### `calculer_tva`
+
+Règle source : « 19,25 % du montant hors taxe (HT), arrondie au franc le plus proche.
+Quand le calcul tombe exactement à mi-chemin, on arrondit vers le haut. »
+
+| Entrée (montant HT) | Attendu | Obtenu | Verdict |
+|---:|---:|---:|---|
+| 100 | 19 |  |  |
+| 200 | 39 |  |  |
+| 600 | 116 |  |  |
+| 1 000 | 193 |  |  |
+| 5 000 | 963 |  |  |
+
+#### `total_facture`
+
+Règle source : « Le total est la somme de (quantité × prix unitaire) de toutes les
+lignes. Une facture sans ligne a un total de 0. »
+
+| Entrée (lignes) | Attendu | Obtenu | Verdict |
+|---|---:|---:|---|
+| `[]` | 0 |  |  |
+| `[(2, 5000)]` | 10 000 |  |  |
+| `[(2, 5000), (1, 3000)]` | 13 000 |  |  |
+
+#### `niveau_relance`
+
+Règle source : « Niveau 1 au-delà de 7 jours, niveau 2 au-delà de 15 jours, niveau 3
+au-delà de 30 jours. » Le client précise : « 15 jours de retard, c'est encore le
+niveau 1. »
+
+| Jours de retard | 0 | 6 | 7 | 14 | 15 | 29 | 30 | 45 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Attendu | 0 | 0 | 0 | 1 | 1 | 2 | 2 | 3 |
+| Obtenu |  |  |  |  |  |  |  |  |
+| Verdict |  |  |  |  |  |  |  |  |
+
+### Résultats et chaînes d'analyse TP4
+
+| Fonction | Résultats observés et verdicts | Défaut et origine |
+|---|---|---|
+| `calculer_tva` | À compléter après exécution des cas TP4. | Voir chaîne TP3; confirmer le défaut sur les entrées ciblées. |
+| `total_facture` | À compléter après exécution des cas TP4. | Voir chaîne TP3; confirmer le défaut sur les entrées ciblées. |
+| `niveau_relance` | À compléter après exécution des cas TP4. | Voir chaîne TP3; confirmer le défaut sur les entrées ciblées. |
+
+### Pourquoi — recherche de cause racine
+
+À compléter après les exécutions TP4. Pour chaque anomalie, distinguer la règle,
+l'implémentation et la couverture des cas limites.
+
+### Pourquoi les premiers tests faciles ne suffisaient pas
+
+À compléter pour chacune des trois fonctions après les exécutions TP4.
