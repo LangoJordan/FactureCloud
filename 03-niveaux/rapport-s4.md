@@ -49,6 +49,13 @@ Résultat composant : 6 tests réussis.
 Suite complète du dépôt : 16 tests réussis et 1 test d'intégration en écart. Cet unique
 échec reproduit le défaut fourni et n'est pas corrigé dans la source pédagogique.
 
+### Capture d'écran de l'exécution pytest
+
+La capture montre la sortie réelle de pytest : le test d'intégration fidèle échoue sur
+la TVA, alors que les autres tests du TP5 réussissent.
+
+![Capture de la sortie pytest des tests composants et d'intégration](preuves/resultats-tp5.png)
+
 ## Résultats des tests d'intégration
 
 Résultat intégration : 1 test réussi et 1 test en écart.

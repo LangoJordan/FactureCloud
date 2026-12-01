@@ -36,6 +36,6 @@ Date : 2026-12-01
 - [x] Résultats pytest, analyse de l'écart, vérification/validation et autoévaluation
   consignés dans le rapport.
 
-Les sorties d'exécution utilisées comme preuves sont reproduites en texte dans les
-rapports Markdown; aucune capture d'écran n'est nécessaire pour rendre les résultats
-lisibles et rejouables.
+Les preuves sont reproduites en texte pour rester copiables et rejouables, et
+accompagnées de captures d'écran des réponses API, des exécutions TP3 et des résultats
+pytest du TP5.

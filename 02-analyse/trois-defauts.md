@@ -6,6 +6,10 @@ Les attentes sont calculées à partir des règles écrites dans les docstrings 
 scénario client, avant les exécutions consignées. La source `fonctions_s3.py` est
 conservée sans modification.
 
+## Capture de l'exécution Python
+
+![Capture des résultats d'exécution des trois fonctions de TP3](preuves/resultats-tp3.png)
+
 ## Règles des fonctions
 
 - `calculer_tva` : appliquer 19,25 % au montant HT et arrondir au franc le plus

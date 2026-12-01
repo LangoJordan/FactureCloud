@@ -36,6 +36,13 @@ L'appel facultatif `GET http://localhost:8081/tva?montant=abc` répond `400`,
 
 Requêtes envoyées avec `curl.exe -i` le 2026-12-01 aux services locaux lancés depuis
 les dossiers du projet. Les trois appels demandés et les appels complémentaires ont
-renvoyé les codes, types de contenu et corps retranscrits ci-dessus. La sortie texte
-est conservée ici plutôt qu'en capture d'écran afin de garder les réponses copiables
-et vérifiables.
+renvoyé les codes, types de contenu et corps retranscrits ci-dessus. Les détails textuels
+restent copiables et vérifiables; la capture complémentaire ci-dessous permet de voir
+les résultats en un coup d'œil.
+
+### Capture d'écran des réponses HTTP
+
+La capture récapitule les réponses reçues directement des services locaux pour les
+trois requêtes du TP2 et les deux essais du service de calcul.
+
+![Capture des réponses HTTP réelles des services locaux](preuves/reponses-api.png)
