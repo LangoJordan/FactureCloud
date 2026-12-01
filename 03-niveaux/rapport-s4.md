@@ -34,53 +34,67 @@ le haut.
 
 ## Résultats des tests composants
 
-À compléter après `python -m pytest -v`.
+Exécution : `python -m pytest -v 03-niveaux\test_facturation.py`.
 
 | Test | Verdict |
 |---|---|
-| `test_total_ht_deux_lignes` |  |
-| `test_total_ht_liste_vide` |  |
-| `test_remise_client_fidele` |  |
-| `test_remise_client_non_fidele` |  |
-| `test_tva_200` |  |
-| `test_tva_11700` |  |
+| `test_total_ht_deux_lignes` | Réussi |
+| `test_total_ht_liste_vide` | Réussi |
+| `test_remise_client_fidele` | Réussi |
+| `test_remise_client_non_fidele` | Réussi |
+| `test_tva_200` | Réussi |
+| `test_tva_11700` | Réussi |
+
+Résultat composant : 6 tests réussis.
 
 ## Résultats des tests d'intégration
 
-À compléter après exécution des deux tests `creer_facture`.
+Résultat integration : 1 test réussi et 1 test en écart.
 
 | Test | Verdict | Écart obtenu / attendu |
 |---|---|---|
-| `test_facture_client_fidele` |  |  |
-| `test_facture_client_non_fidele` |  |  |
+| `test_facture_client_fidele` | Écart | TVA : 2 503 au lieu de 2 252; TTC obtenu 14 203 au lieu de 13 952. |
+| `test_facture_client_non_fidele` | Conforme | HT 13 000, remise 0, net 13 000, TVA 2 503, TTC 15 503. |
 
 ### Message d'échec pytest
 
-À recopier après exécution, avec la comparaison entre valeur obtenue et valeur attendue.
+```text
+FAILED 03-niveaux/test_facturation.py::test_facture_client_fidele
+assert facture["tva"] == 2252
+E       assert 2503 == 2252
+1 failed, 7 passed
+```
+
+La ligne fautive du test est `03-niveaux/test_facturation.py:38`. Le résultat obtenu
+est 2 503; l'attendu calculé à partir de la règle est 2 252.
 
 ## Analyse de l'écart
 
 | Maillon | Analyse |
 |---|---|
-| Défaillance observée | À compléter après les tests d'intégration. |
-| Attendu et source | À compléter avec la valeur du tableau et la règle de gestion correspondante. |
-| Défaut | À compléter après lecture du code de la fonction en cause. |
-| Erreur probable | À compléter. |
-| Origine | À compléter parmi exigences, conception, codage, test et données, environnement et configuration, documentation. |
-| Correction suggérée | À compléter sans modifier `facturation.py`. |
+| Défaillance observée | Pour un client fidèle, le TTC obtenu est 14 203 au lieu de 13 952; les champs HT, remise et net sont corrects. |
+| Attendu et source | La TVA attendue est 2 252, calculée sur le net de 11 700 après remise, conformément à la règle de gestion. |
+| Défaut | `facturation.py`, ligne 39 : `tva = calculer_tva(ht)` calcule la TVA sur le montant avant remise au lieu du net. |
+| Erreur probable | La personne a réutilisé le HT initial pour la TVA et n'a pas appliqué l'ordre de calcul « après remise ». |
+| Origine | Codage. |
+| Correction suggérée | Calculer la TVA à partir de `net`, puis conserver les deux tests d'intégration avec et sans remise. |
 
 ### Conclusion
 
-À compléter : expliquer pourquoi les tests composants n'ont pas détecté l'écart, à quel
-niveau il est apparu et le principe illustré. Préciser s'il s'agit de vérification ou de
-validation et pourquoi.
+Les six tests composants vérifient séparément le total, la remise et la TVA; aucun ne
+vérifie leur enchaînement dans une facture avec remise. L'écart apparaît au niveau
+intégration, quand `creer_facture` transmet le mauvais montant à la TVA : les tests
+composants ne suffisent donc pas à garantir l'intégration correcte des fonctions.
+
+Il s'agit ici de vérification : les résultats sont comparés aux règles de gestion
+écrites, sans essai d'acceptation par un utilisateur.
 
 ## Autoévaluation
 
-À confirmer par le binôme après lecture du rapport.
+Autoévaluation proposée au binôme à partir des objectifs du TP abrégé :
 
-- [ ] Distinguer test composant et test d'intégration.
-- [ ] Définir les attendus à partir des règles.
-- [ ] Écrire et exécuter des tests pytest.
-- [ ] Lire un échec et remonter au défaut.
-- [ ] Distinguer vérification et validation.
+- [x] Distinguer test composant et test d'intégration.
+- [x] Définir les attendus à partir des règles.
+- [x] Écrire et exécuter des tests pytest.
+- [x] Lire un échec et remonter au défaut.
+- [x] Distinguer vérification et validation.
